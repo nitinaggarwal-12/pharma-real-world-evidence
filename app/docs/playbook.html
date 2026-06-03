@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merck RWI Hub - Operational Playbook Center</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #080c14;
+      --bg-secondary: #0f1524;
+      --bg-card: rgba(17, 25, 40, 0.65);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(20, 184, 166, 0.25);
+      --accent-teal: #0d9488;
+      --accent-teal-glow: rgba(13, 148, 136, 0.15);
+      --accent-cyan: #06b6d4;
+      --accent-purple: #8b5cf6;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-teal);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 1rem;
+      background-image: 
+        radial-gradient(circle at 10% 10%, rgba(20, 184, 166, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(139, 92, 246, 0.04) 0%, transparent 40%);
+      background-attachment: fixed;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Main Desktop App Grid */
+    .app-layout {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 1.25rem;
+      height: calc(100vh - 2rem);
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+    }
+
+    /* Left Panel: Documentation & Simulators */
+    .docs-panel {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    header {
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .logo-icon {
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+    }
+    
+    .version-tag {
+      background: rgba(20, 184, 166, 0.1);
+      border: 1px solid rgba(20, 184, 166, 0.25);
+      color: var(--accent-teal);
+      padding: 0.1rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+    
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Premium Tabs System */
+    .tabs-header {
+      display: flex;
+      gap: 0.25rem;
+      background: rgba(17, 24, 39, 0.8);
+      border: 1px solid var(--border-color);
+      padding: 0.25rem;
+      border-radius: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.6rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tab-btn.active {
+      color: #ffffff;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .tab-btn span.tab-icon {
+      font-size: 0.95rem;
+    }
+
+    /* Tab Content Area */
+    .tabs-content-container {
+      flex-grow: 1;
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      backdrop-filter: blur(16px);
+      overflow-y: auto;
+      padding: 1.25rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .tab-panel {
+      display: none;
+      height: 100%;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tab 1: System Architecture Layout */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .arch-intro {
+      background: rgba(20, 184, 166, 0.03);
+      border-left: 3px solid var(--accent-teal);
+      padding: 0.85rem 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Flow Chart visualization */
+    .flow-diagram {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 21, 36, 0.5);
+      border: 1px solid var(--border-color);
+      padding: 1.25rem;
+      border-radius: 0.75rem;
+      position: relative;
+      overflow-x: auto;
+      gap: 1rem;
+    }
+
+    .flow-node {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      padding: 0.6rem 0.85rem;
+      text-align: center;
+      min-width: 105px;
+      z-index: 2;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .flow-node:hover {
+      border-color: var(--accent-teal);
+      background: rgba(30, 41, 59, 0.9);
+      transform: translateY(-2px);
+    }
+
+    .flow-node.active-node {
+      border-color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.08);
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.15);
+    }
+
+    .flow-node-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+    }
+
+    .flow-node-badge {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .flow-arrow {
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 1.2rem;
+      user-select: none;
+    }
+
+    .flow-node.active-node .flow-node-badge {
+      color: var(--accent-cyan);
+    }
+
+    /* Live Logs Sub-console */
+    .logs-console {
+      background: #05070c;
+      border: 1px solid #1e293b;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.8);
+      height: 200px;
+      overflow-y: auto;
+    }
+
+    .logs-header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+    }
+
+    .log-line {
+      margin-bottom: 0.35rem;
+      display: flex;
+      gap: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .log-time {
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    .log-tag {
+      color: var(--accent-teal);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .log-text {
+      color: #cbd5e1;
+    }
+
+    .log-info { color: var(--accent-cyan); }
+    .log-success { color: var(--accent-emerald); }
+    .log-warn { color: var(--accent-amber); }
+
+    /* Tab 2: Agent Specs & Metrics */
+    .agents-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .agent-card {
+      background: rgba(30, 41, 59, 0.3);
+      border: 1px solid var(--border-color);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .agent-card:hover {
+      border-color: var(--border-hover);
+      background: rgba(30, 41, 59, 0.45);
+    }
+
+    .agent-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .agent-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .agent-badge-phase {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.25rem;
+      font-family: var(--font-mono);
+    }
+
+    .agent-card-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .agent-metrics-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .agent-metric-item {
+      background: rgba(15, 21, 36, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 0.3rem 0.6rem;
+      border-radius: 0.375rem;
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .agent-metric-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    /* Collapsible Schema Viewer */
+    .schema-toggle {
+      background: none;
+      border: none;
+      color: var(--accent-cyan);
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.2rem 0;
+    }
+
+    .schema-toggle:hover {
+      text-decoration: underline;
+    }
+
+    .schema-block {
+      display: none;
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+      margin-top: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #94a3b8;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .schema-block.expanded {
+      display: block;
+      animation: slideDown 0.2s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tab 3: Causal Math & Simulators */
+    .math-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 1024px) {
+      .math-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .math-card {
+      background: rgba(30, 41, 59, 0.25);
+      border: 1px solid var(--border-color);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .math-card-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #ffffff;
+    }
+
+    .formula-display {
+      background: rgba(15, 21, 36, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent-cyan);
+      margin: 0.5rem 0;
+    }
+
+    .formula-expl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Simulator UI */
+    .sim-panel {
+      background: rgba(20, 184, 166, 0.02);
+      border: 1px solid rgba(20, 184, 166, 0.1);
+      border-radius: 0.75rem;
+      padding: 1rem;
+    }
+
+    .sim-panel-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-bottom: 1px solid rgba(20, 184, 166, 0.15);
+      padding-bottom: 0.4rem;
+    }
+
+    .sim-field {
+      margin-bottom: 0.85rem;
+    }
+
+    .sim-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .sim-input {
+      width: 100%;
+      background: rgba(15, 21, 36, 0.8);
+      border: 1px solid var(--border-color);
+      border-radius: 0.375rem;
+      color: #ffffff;
+      padding: 0.4rem 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .sim-slider {
+      width: 100%;
+      height: 4px;
+      background: #1e293b;
+      border-radius: 2px;
+      outline: none;
+      accent-color: var(--accent-teal);
+      margin-top: 0.25rem;
+    }
+
+    .sim-btn {
+      width: 100%;
+      background: var(--accent-teal);
+      border: none;
+      color: #ffffff;
+      padding: 0.5rem;
+      border-radius: 0.375rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .sim-btn:hover {
+      background: #0f766e;
+    }
+
+    .sim-output-card {
+      background: rgba(15, 21, 36, 0.8);
+      border: 1px solid rgba(6, 182, 212, 0.2);
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+      margin-top: 0.85rem;
+      text-align: center;
+    }
+
+    .sim-output-val {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+
+    .sim-output-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    /* Tab 4: Compliance & Regulatory */
+    .compliance-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 768px) {
+      .compliance-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .checklist-card {
+      background: rgba(30, 41, 59, 0.25);
+      border: 1px solid var(--border-color);
+      border-radius: 0.75rem;
+      padding: 1rem;
+    }
+
+    .checklist-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.35rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .check-bullet {
+      color: var(--accent-emerald);
+      font-weight: 800;
+    }
+
+    /* Epsilon Visualizer */
+    .epsilon-visualizer-container {
+      background: rgba(15, 21, 36, 0.8);
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+      margin-top: 0.5rem;
+      height: 110px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .visualizer-bar {
+      width: 8px;
+      background: var(--accent-purple);
+      border-radius: 2px 2px 0 0;
+      transition: height 0.3s ease;
+      opacity: 0.75;
+    }
+
+    /* RIGHT PANEL: Chatbot Console */
+    .chatbot-panel {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: rgba(11, 15, 25, 0.8);
+      border: 1px solid var(--border-color);
+      border-radius: 1.25rem;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .chatbot-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-purple), transparent);
+    }
+
+    .chat-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(17, 24, 39, 0.4);
+    }
+
+    .chat-header-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .chat-status {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.7rem;
+      color: var(--accent-emerald);
+      font-weight: 600;
+      font-family: var(--font-mono);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-emerald);
+      border-radius: 50%;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.9); opacity: 0.6; }
+      50% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 8px var(--accent-emerald); }
+      100% { transform: scale(0.9); opacity: 0.6; }
+    }
+
+    /* Messages Stream */
+    .chat-messages {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .message-bubble {
+      max-width: 85%;
+      padding: 0.75rem 1rem;
+      border-radius: 1rem;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      position: relative;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: var(--accent-teal);
+      color: #ffffff;
+      border-bottom-right-radius: 0.25rem;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-bottom-left-radius: 0.25rem;
+    }
+
+    .msg-time {
+      font-size: 0.6rem;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 0.25rem;
+      text-align: right;
+      display: block;
+      font-family: var(--font-mono);
+    }
+
+    .msg-bot .msg-time {
+      color: var(--text-muted);
+    }
+
+    .chat-markdown {
+      word-break: break-word;
+    }
+
+    .chat-markdown h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 0.5rem;
+      margin-bottom: 0.25rem;
+      color: #ffffff;
+    }
+
+    .chat-markdown p {
+      margin-bottom: 0.5rem;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    .chat-markdown ul, .chat-markdown ol {
+      margin-left: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .chat-markdown li {
+      margin-bottom: 0.25rem;
+      color: #cbd5e1;
+    }
+
+    .chat-markdown code {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.25rem;
+      color: var(--accent-cyan);
+    }
+
+    .chat-markdown pre {
+      background: #05070c;
+      border: 1px solid #1e293b;
+      padding: 0.5rem;
+      border-radius: 0.375rem;
+      overflow-x: auto;
+      margin: 0.5rem 0;
+    }
+
+    .chat-markdown pre code {
+      background: none;
+      padding: 0;
+      color: #94a3b8;
+    }
+
+    /* Typing Indicator */
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.5rem 1rem;
+      align-self: flex-start;
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      border-bottom-left-radius: 0.25rem;
+      display: none;
+    }
+
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--text-muted);
+      border-radius: 50%;
+      animation: typing 1.4s infinite;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typing {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Suggestion Chips */
+    .chips-container {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding: 0.5rem 1.25rem;
+      border-top: 1px solid var(--border-color);
+      background: rgba(15, 21, 36, 0.3);
+      flex-shrink: 0;
+    }
+
+    .chip-btn {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 9999px;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .chip-btn:hover {
+      color: #ffffff;
+      border-color: var(--accent-purple);
+      background: rgba(139, 92, 246, 0.05);
+    }
+
+    /* Input Box Wrapper */
+    .chat-input-wrapper {
+      padding: 0.85rem 1.25rem;
+      border-top: 1px solid var(--border-color);
+      background: rgba(17, 24, 39, 0.6);
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .chat-input {
+      flex-grow: 1;
+      background: rgba(15, 21, 36, 0.8);
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      color: #ffffff;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.8rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .chat-input:focus {
+      border-color: var(--accent-purple);
+    }
+
+    .chat-send-btn {
+      background: var(--accent-purple);
+      border: none;
+      color: #ffffff;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .chat-send-btn:hover {
+      background: #7c3aed;
+    }
+
+    .chat-send-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Responsive Mobile view stack */
+    @media (max-width: 768px) {
+      body {
+        height: auto;
+        overflow-y: auto;
+        padding: 1rem;
+      }
+      .app-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .docs-panel {
+        height: 600px;
+      }
+      .chatbot-panel {
+        height: 550px;
+        margin-top: 1rem;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    
+    <!-- LEFT PANEL: Dynamic User Guide -->
+    <div class="docs-panel">
+      <header>
+        <div class="brand">
+          <div class="logo-container">
+            <span class="logo-icon">❖</span>
+            <span class="version-tag">Engine v2.5-Live</span>
+          </div>
+          <h1>Merck RWI Hub Playbook Center</h1>
+        </div>
+        <div class="subtitle">Multi-Agent RWE Orchestration Specs & Clinical Math Sandbox</div>
+      </header>
+
+      <!-- Tabs Header Navigation -->
+      <nav class="tabs-header" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="arch">
+          <span class="tab-icon">⚙️</span>
+          Architecture
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="agents">
+          <span class="tab-icon">🤖</span>
+          Clinical Agents
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="math">
+          <span class="tab-icon">🔬</span>
+          Causal Math
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="compliance">
+          <span class="tab-icon">🛡️</span>
+          Compliance & Ledger
+        </button>
+      </nav>
+
+      <!-- Tab Content Area -->
+      <div class="tabs-content-container">
+        
+        <!-- Tab 1: Architecture -->
+        <div id="tab-arch" class="tab-panel active">
+          <div class="arch-grid">
+            <div class="arch-intro">
+              The orchestration pipeline emulates randomized trials by triggering discrete clinical agents sequentially. This dynamic process maps standard vocabularies, audits external validity indices, calculates propensity adjusters, scrub-scans patient data, and signs the sealed dossier package to a tamper-proof ledger.
+            </div>
+
+            <div style="font-size: 0.85rem; font-weight: 700; color: #fff;">Interactive Pipeline Execution Workflow</div>
+            <!-- Dynamic interactive pipeline diagram -->
+            <div class="flow-diagram">
+              <div class="flow-node active-node" onclick="showNodeDetails('cohort')">
+                <span class="flow-node-badge">Phase 1</span>
+                <div class="flow-node-title">CohortDefinition</div>
+              </div>
+              <span class="flow-arrow">➔</span>
+              <div class="flow-node" onclick="showNodeDetails('trial')">
+                <span class="flow-node-badge">Phase 2</span>
+                <div class="flow-node-title">TrialGeneral</div>
+              </div>
+              <span class="flow-arrow">➔</span>
+              <div class="flow-node" onclick="showNodeDetails('biostat')">
+                <span class="flow-node-badge">Phase 3</span>
+                <div class="flow-node-title">Biostatistics</div>
+              </div>
+              <span class="flow-arrow">➔</span>
+              <div class="flow-node" onclick="showNodeDetails('privacy')">
+                <span class="flow-node-badge">Phase 4</span>
+                <div class="flow-node-title">Compliance</div>
+              </div>
+              <span class="flow-arrow">➔</span>
+              <div class="flow-node" onclick="showNodeDetails('synthesis')">
+                <span class="flow-node-badge">Phase 5</span>
+                <div class="flow-node-title">DossierCompilation</div>
+              </div>
+            </div>
+
+            <!-- Active Phase Description -->
+            <div id="node-info-panel" style="background: rgba(30,41,59,0.25); border: 1px solid var(--border-color); border-radius: 0.75rem; padding: 0.85rem 1rem; font-size: 0.8rem;">
+              <div style="font-weight: 700; color: var(--accent-cyan); margin-bottom: 0.25rem;" id="node-info-title">Phase 1: CohortDefinitionAgent</div>
+              <p style="margin: 0; font-size: 0.78rem;" id="node-info-desc">Translates free-text clinical parameters into structured SQL vocabulary matching OMOP CDM standards. Evaluates clinical database standards and baseline continuity wash metrics.</p>
+            </div>
+
+            <!-- Simulated live terminal log streaming -->
+            <div class="logs-console" id="terminal-logs">
+              <div class="logs-header">
+                <span>Orchestrator Logs console</span>
+                <span style="color: var(--accent-teal);">● Active</span>
+              </div>
+              <div class="log-line">
+                <span class="log-time">[02:11:04]</span>
+                <span class="log-tag">[SYSTEM]</span>
+                <span class="log-text log-info">Orchestrator boot completed. Initializing RWI pipeline thread...</span>
+              </div>
+              <div class="log-line">
+                <span class="log-time">[02:11:05]</span>
+                <span class="log-tag">[COHORT]</span>
+                <span class="log-text">Translating criteria parameters: Patient age >= 18, wash_period = 365 days</span>
+              </div>
+              <div class="log-line">
+                <span class="log-time">[02:11:08]</span>
+                <span class="log-tag">[COHORT]</span>
+                <span class="log-text log-success">OMOP CDM vocabulary mapping matched SNOMED code: 261324000. Mapping efficiency 98.4%.</span>
+              </div>
+              <div class="log-line">
+                <span class="log-time">[02:11:10]</span>
+                <span class="log-tag">[SYSTEM]</span>
+                <span class="log-text">Transitioning pipeline tokens to Phase 2: TrialGeneralizabilityAgent</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Clinical Agents Specs -->
+        <div id="tab-agents" class="tab-panel">
+          <div class="agents-container">
+            
+            <!-- Agent 1 -->
+            <div class="agent-card">
+              <div class="agent-card-header">
+                <span class="agent-card-title">📥 CohortDefinitionAgent</span>
+                <span class="agent-badge-phase" style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.2); color: var(--accent-cyan);">Phase 1</span>
+              </div>
+              <div class="agent-card-desc">
+                Translates unstructured target trial protocols into query parameters across database models, ensuring correct WASH window intervals.
+              </div>
+              <div class="agent-metrics-row">
+                <div class="agent-metric-item"><span class="agent-metric-dot" style="background: var(--accent-cyan);"></span> Vocabulary: OMOP/SNOMED-CT</div>
+                <div class="agent-metric-item"><span class="agent-metric-dot" style="background: var(--accent-cyan);"></span> Schema Compliance: 100%</div>
+              </div>
+              <button class="schema-toggle" onclick="toggleSchema('cohort-schema')">🔏 View Input / Output Schema</button>
+              <div id="cohort-schema" class="schema-block">Input:
+{
+  "protocol_text": "Adult patients with type-2 diabetes mellitus on metformin...",
+  "washout_period_days": 365,
+  "concept_standard": "OMOP_CDM_V5"
+}
+Output:
+{
+  "target_cohort_id": 901235,
+  "snomed_concept_codes": [44054006, 23006001],
+  "washout_sql_filter": "WHERE cohort_start_date - observation_period_start_date >= 365"
+}</div>
+            </div>
+
+            <!-- Agent 2 -->
+            <div class="agent-card">
+              <div class="agent-card-header">
+                <span class="agent-card-title">🌎 TrialGeneralizabilityAgent</span>
+                <span class="agent-badge-phase" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); color: var(--accent-emerald);">Phase 2</span>
+              </div>
+              <div class="agent-card-desc">
+                Audits external validity parameters between the real world dataset cohorts and target RCT populations to forecast expansion capabilities.
+              </div>
+              <div class="agent-metrics-row">
+                <div class="agent-metric-item"><span class="agent-metric-dot" style="background: var(--accent-emerald);"></span> Metric: G-Index Score</div>
+                <div class="agent-metric-item"><span class="agent-metric-dot" style="background: var(--accent-emerald);"></span> Allocator: Geospatial Sites</div>
+              </div>
+              <button class="schema-toggle" onclick="toggleSchema('trial-schema')">🔏 View Input / Output Schema</button>
+              <div id="trial-schema" class="schema-block">Input:
+{
+  "cohort_profile": {"mean_age": 62.4, "female_pct": 45.2, "cvd_pct": 22.1},
+  "rct_target_profile": {"mean_age": 58.1, "female_pct": 49.0, "cvd_pct": 10.5}
+}
+Output:
+{
+  "g_index_score": 0.814,
+  "representativeness_audit": "Outlier matching identifies age limits block enrollment parity.",
+  "recommended_geospatial_site_ids": [45, 92, 108]
+}</div>
+            </div>
+
+            <!-- Agent 3 -->
+            <div class="agent-card">
+              <div class="agent-card-header">
+                <span class="agent-card-title">🔬 RWEBiostatisticsAgent</span>
+                <span class="agent-badge-phase" style="background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.2); color: var(--accent-purple);">Phase 3</span>
+              </div>
+              <div class="agent-card-desc">
+                Runs machine learning confounding adjustments, IPTW covariate weighting, Cox hazards modeling, and E-value validation.
+              </div>
+              <div class="agent-metrics-row">
+                <div class="agent-metric-item"><span class="agent-metric-dot" style="background: var(--accent-purple);"></span> Model: DoubleML + Propensity</div>
+                <div class="agent-metric-item"><span class="agent-metric-dot" style="background: var(--accent-purple);"></span> Confounding: E-Value Audit</div>
+              </div>
+              <button class="schema-toggle" onclick="toggleSchema('biostat-schema')">🔏 View Input / Output Schema</button>
+              <div id="biostat-schema" class="schema-block">Input:
+{
+  "treatment_cohort_id": 901235,
+  "control_cohort_id": 901236,
+  "confounders": ["age", "gender", "charlson_comorbidity_index"],
+  "model_type": "DoubleML"
+}
+Output:
+{
+  "hazard_ratio": 0.74,
+  "confidence_interval_95": [0.65, 0.85],
+  "e_value_point_estimate": 2.03,
+  "iptw_covariate_balance_status": "Balanced (Max SMD < 0.1)"
+}</div>
+            </div>
+
+            <!-- Agent 4 -->
+            <div class="agent-card">
+              <div class="agent-card-header">
+                <span class="agent-card-title">🛡️ PrivacyComplianceAgent</span>
+                <span class="agent-badge-phase" style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.2); color: var(--accent-amber);">Phase 4</span>
+              </div>
+              <div class="agent-card-desc">
+                Protects patient health information (PHI) via Laplacian noise injections, k-anonymity checks, and regulatory compliance validation.
+              </div>
+              <div class="agent-metrics-row">
+                <div class="agent-metric-item"><span class="agent-metric-dot" style="background: var(--accent-amber);"></span> Method: Differential Privacy</div>
+                <div class="agent-metric-item"><span class="agent-metric-dot" style="background: var(--accent-amber);"></span> Standards: HIPAA / Darwin EU</div>
+              </div>
+              <button class="schema-toggle" onclick="toggleSchema('privacy-schema')">🔏 View Input / Output Schema</button>
+              <div id="privacy-schema" class="schema-block">Input:
+{
+  "raw_aggregated_counts": [
+    {"site_id": 1, "patient_count": 451},
+    {"site_id": 2, "patient_count": 4}
+  ],
+  "privacy_epsilon": 0.5
+}
+Output:
+{
+  "sanitized_aggregated_counts": [
+    {"site_id": 1, "patient_count": 450},
+    {"site_id": 2, "patient_count": 0}
+  ],
+  "k_anonymity_status": "Compliant (K >= 15)",
+  "phi_flags_triggered": 0
+}</div>
+            </div>
+
+            <!-- Agent 5 -->
+            <div class="agent-card">
+              <div class="agent-card-header">
+                <span class="agent-card-title">🏛️ ClinicalSynthesisAgent</span>
+                <span class="agent-badge-phase" style="background: rgba(20, 184, 166, 0.1); border: 1px solid rgba(20, 184, 166, 0.2); color: var(--accent-teal);">Phase 5</span>
+              </div>
+              <div class="agent-card-desc">
+                Pre-registers study protocol fingerprints, drafts FDA-compliant executive briefs (ICH-E3), and compiles payor impact reports.
+              </div>
+              <div class="agent-metrics-row">
+                <div class="agent-metric-item"><span class="agent-metric-dot" style="background: var(--accent-teal);"></span> Locking: SHA-256 Protocol</div>
+                <div class="agent-metric-item"><span class="agent-metric-dot" style="background: var(--accent-teal);"></span> Target: HTA payor models</div>
+              </div>
+              <button class="schema-toggle" onclick="toggleSchema('synthesis-schema')">🔏 View Input / Output Schema</button>
+              <div id="synthesis-schema" class="schema-block">Input:
+{
+  "statistical_findings": {"hazard_ratio": 0.74, "e_value": 2.03},
+  "compliance_report_id": "CR-7729103",
+  "dossier_title": "Target Trial Emulation of Metformin vs Placebo"
+}
+Output:
+{
+  "tamper_proof_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+  "ich_e3_brief_path": "/reports/FDA_Brief_EM-9012.pdf",
+  "hta_impact_summary": "Calculated annual payor cost offsets total $4.2M based on reduction of CVD events."
+}</div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tab 3: Causal Math & Simulators -->
+        <div id="tab-math" class="tab-panel">
+          <div class="math-grid">
+            
+            <!-- Formulas Specs -->
+            <div>
+              <div class="math-card">
+                <div class="math-card-title">Representativeness Index (G-Index)</div>
+                <div class="formula-display">
+                  G = 1 - 0.5 * Σ |p_RWD,i - p_RCT,i|
+                </div>
+                <div class="formula-expl">
+                  Measures baseline covariate divergence between RWD cohort strata and RCT profiles. A score of 1.0 represents absolute alignment, minimizing target bias.
+                </div>
+              </div>
+
+              <div class="math-card">
+                <div class="math-card-title">Inverse Probability Weighting (IPTW)</div>
+                <div class="formula-display">
+                  w_i = Z_i / e_i + (1 - Z_i) / (1 - e_i)
+                </div>
+                <div class="formula-expl">
+                  Constructs a pseudo-population where confounders are balanced. Z_i is treatment assignment indicator (0 or 1), and e_i is the patient's propensity score.
+                </div>
+              </div>
+
+              <div class="math-card">
+                <div class="math-card-title">E-Value Sensitivity Index</div>
+                <div class="formula-display">
+                  E = RR + √(RR * (RR - 1))
+                </div>
+                <div class="formula-expl">
+                  Computes the minimum strength of association an unmeasured confounder must have with both treatment and outcome to explain away the treatment effect (RR).
+                </div>
+              </div>
+            </div>
+
+            <!-- Sandboxed Simulators -->
+            <div class="sim-panel">
+              <div class="sim-panel-title">🔬 Causal Math Sandbox</div>
+              
+              <!-- E-Value Simulator -->
+              <div style="margin-bottom: 1.25rem; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 1rem;">
+                <div style="font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;">E-Value Sensitivity Calculator</div>
+                <div class="sim-field">
+                  <div class="sim-label">
+                    <span>Point Estimate (Hazard Ratio / Risk Ratio)</span>
+                    <span id="ev-val" style="color: var(--accent-cyan);">0.65</span>
+                  </div>
+                  <input type="range" class="sim-slider" id="ev-hr-slider" min="0.05" max="3.00" step="0.05" value="0.65">
+                </div>
+                <div class="sim-output-card" style="border-color: rgba(6,182,212,0.3);">
+                  <div class="sim-output-val" id="ev-result">2.44</div>
+                  <div class="sim-output-label">Computed E-Value Threshold</div>
+                </div>
+              </div>
+
+              <!-- G-Index Simulator -->
+              <div>
+                <div style="font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;">Representativeness Strata Divergence</div>
+                <div class="sim-field">
+                  <div class="sim-label">
+                    <span>Age Strata Divergence (RWD vs RCT)</span>
+                    <span id="gi-age-val" style="color: var(--accent-teal);">15%</span>
+                  </div>
+                  <input type="range" class="sim-slider" id="gi-age-slider" min="0" max="60" value="15">
+                </div>
+                <div class="sim-field">
+                  <div class="sim-label">
+                    <span>Comorbidity Disparity</span>
+                    <span id="gi-como-val" style="color: var(--accent-teal);">10%</span>
+                  </div>
+                  <input type="range" class="sim-slider" id="gi-como-slider" min="0" max="60" value="10">
+                </div>
+                <div class="sim-output-card" style="border-color: rgba(20,184,166,0.3);">
+                  <div class="sim-output-val" id="gi-result">0.875</div>
+                  <div class="sim-output-label">Calculated G-Index (Representative Index)</div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tab 4: Compliance & Regulatory Ledger -->
+        <div id="tab-compliance" class="tab-panel">
+          <div class="compliance-grid">
+            
+            <!-- Rules Table -->
+            <div class="checklist-card">
+              <div class="checklist-title">🛡️ PHI & Compliance Ruleset</div>
+              <div class="check-item">
+                <span class="check-bullet">✓</span>
+                <div>
+                  <strong>HIPAA Safe Harbor:</strong> Auto-redacts all 18 clinical identifiers including detailed ZIP dates and patient names.
+                </div>
+              </div>
+              <div class="check-item">
+                <span class="check-bullet">✓</span>
+                <div>
+                  <strong>Darwin EU Guidelines:</strong> Guarantees observational study design transportability mapping standard CDM schema models.
+                </div>
+              </div>
+              <div class="check-item">
+                <span class="check-bullet">✓</span>
+                <div>
+                  <strong>Laplace Perturbation:</strong> Calibrates aggregate statistics. Lowers risk profile dynamically using Epsilon budgeting.
+                </div>
+              </div>
+              
+              <!-- Laplace Noise Slider & visualizer -->
+              <div style="margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 0.75rem;">
+                <div class="sim-label">
+                  <strong>Differential Epsilon Budget (ε)</strong>
+                  <span id="noise-eps-val" style="color: var(--accent-purple); font-family: var(--font-mono); font-weight:700;">0.50</span>
+                </div>
+                <input type="range" class="sim-slider" id="noise-eps-slider" min="0.05" max="2.00" step="0.05" value="0.50" style="accent-color: var(--accent-purple);">
+                <div class="sim-label" style="font-size:0.65rem; margin-top:0.35rem;">
+                  <span>Visual Laplace Noise Dispersion:</span>
+                </div>
+                <div class="epsilon-visualizer-container" id="visualizer-bars">
+                  <!-- JS builds bars here -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Cryptographic Ledger simulator -->
+            <div class="checklist-card" style="display: flex; flex-direction: column;">
+              <div class="checklist-title">⛓️ Cryptographic SHA-256 Ledger Lock</div>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+                Seal the statistical outputs and cohort criteria schemas onto the ledger. This locks the design parameters to prevent post-hoc modifications.
+              </p>
+              
+              <div class="sim-field">
+                <input type="text" class="sim-input" id="ledger-protocol-name" placeholder="Target Trial Protocol Name (e.g. EM-9012)">
+              </div>
+              <div class="sim-field">
+                <textarea class="sim-input" id="ledger-data-text" rows="3" style="resize:none;" placeholder="Summary of statistics and cohort specs..."></textarea>
+              </div>
+              <button class="sim-btn" style="background: var(--accent-purple);" onclick="lockProtocol()">Lock Design onto Ledger</button>
+
+              <!-- Locked records output -->
+              <div style="flex-grow: 1; margin-top: 0.75rem; border: 1px dashed var(--border-color); border-radius: 0.5rem; padding: 0.5rem; overflow-y: auto; max-height: 120px;" id="ledger-list">
+                <div style="font-size: 0.65rem; color: var(--text-muted); text-align: center; margin-top: 1rem;">No protocols registered yet.</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+    
+    <!-- RIGHT PANEL: Chatbot Assistant -->
+    <div class="chatbot-panel">
+      <div class="chat-header">
+        <div class="chat-header-title">
+          <span style="font-size: 1.1rem;">❖</span>
+          <div>
+            <div>RWI Playbook Assistant</div>
+            <div style="font-size: 0.65rem; color: var(--text-muted); font-weight: normal;">Dynamic Pipeline Q&A Console</div>
+          </div>
+        </div>
+        <div class="chat-status">
+          <span class="status-dot"></span>
+          <span>SYSTEM ACTIVE</span>
+        </div>
+      </div>
+
+      <!-- Chat Feed -->
+      <div class="chat-messages" id="chat-messages-container">
+        
+        <!-- Welcome Message -->
+        <div class="message-bubble msg-bot">
+          <div class="chat-markdown">
+            <p>Welcome to the <strong>Merck RWI Playbook Center</strong>.</p>
+            <p>I am your RWI Playbook Assistant. I contain the comprehensive operational specifications, compliance standards, and causal biostatistics equations for our multi-agent orchestration pipeline. You can ask me technical questions on subjects like:</p>
+            <ul>
+              <li>G-Index representativeness scoring</li>
+              <li>DoubleML covariate adjusting & E-Value calculation</li>
+              <li>Laplacian noise injection for differential privacy</li>
+              <li>SHA-256 audit logs & cohort wash definitions</li>
+            </ul>
+          </div>
+          <span class="msg-time">02:11 AM</span>
+        </div>
+
+      </div>
+
+      <!-- Typing Indicator -->
+      <div class="typing-indicator" id="chat-typing-indicator">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+
+      <!-- Suggestion Chips -->
+      <div class="chips-container">
+        <button class="chip-btn" onclick="sendSuggestion('What is G-Index?')">Calculate G-Index?</button>
+        <button class="chip-btn" onclick="sendSuggestion('How does IPTW work?')">IPTW Weights?</button>
+        <button class="chip-btn" onclick="sendSuggestion('What is Laplacian noise?')">Laplace Noise?</button>
+        <button class="chip-btn" onclick="sendSuggestion('How is E-Value calculated?')">E-Value Formula?</button>
+        <button class="chip-btn" onclick="sendSuggestion('Explain SHA-256 Ledger Locking')">Protocol Locking?</button>
+      </div>
+
+      <!-- Message Input -->
+      <div class="chat-input-wrapper">
+        <input type="text" class="chat-input" id="chat-user-input" placeholder="Type clinical query (e.g. How is G-Index computed?)..." onkeydown="if(event.key === 'Enter') sendMessage()">
+        <button class="chat-send-btn" onclick="sendMessage()">
+          <svg viewBox="0 0 24 24">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    /* =========================================================================
+       TABS NAVIGATION
+       ========================================================================= */
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Remove active class from all buttons and panels
+        tabButtons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        tabPanels.forEach(p => p.classList.remove('active'));
+
+        // Add active to current button and corresponding panel
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        const targetTab = btn.getAttribute('data-tab');
+        document.getElementById(`tab-${targetTab}`).classList.add('active');
+      });
+    });
+
+    /* =========================================================================
+       ACTIVE NODE ARCHITECTURE PANEL
+       ========================================================================= */
+    const nodeDetails = {
+      cohort: {
+        title: "Phase 1: CohortDefinitionAgent",
+        desc: "Translates free-text clinical parameters into structured SQL vocabulary matching OMOP CDM standards. Evaluates clinical database standards and baseline continuity wash metrics."
+      },
+      trial: {
+        title: "Phase 2: TrialGeneralizabilityAgent",
+        desc: "Contrast RWD cohort demographics against randomized controlled trial (RCT) eligibility constraints. Calculates the G-Index representativeness score and projects recruitment expansion gains for revised protocol criteria."
+      },
+      biostat: {
+        title: "Phase 3: RWEBiostatisticsAgent",
+        desc: "Adjusts for multi-dimensional confounding using Inverse Probability of Treatment Weighting (IPTW). Fits Cox proportional hazards models and computes machine learning DoubleML estimators."
+      },
+      privacy: {
+        title: "Phase 4: PrivacyComplianceAgent",
+        desc: "Audits outputs to guarantee zero Patient Health Information (PHI) leakage. Ensures strict conformance with GDPR, HIPAA, and Darwin EU transportability guidelines using Laplace perturbation."
+      },
+      synthesis: {
+        title: "Phase 5: ClinicalSynthesisAgent",
+        desc: "Pre-registers and freezes study protocols to prevent selective reporting. Compiles publication-grade, regulatory-compliant FDA Executive Briefings (ICH-E3) and HTA budget impact models."
+      }
+    };
+
+    function showNodeDetails(nodeKey) {
+      // Highlight correct node in diagram
+      const nodes = document.querySelectorAll('.flow-node');
+      nodes.forEach(n => n.classList.remove('active-node'));
+      
+      event.currentTarget.classList.add('active-node');
+
+      // Update info box
+      const detail = nodeDetails[nodeKey];
+      document.getElementById('node-info-title').innerText = detail.title;
+      document.getElementById('node-info-desc').innerText = detail.desc;
+
+      // Log action to terminal
+      addTerminalLog("SYSTEM", `User inspected details for ${detail.title}.`, "log-info");
+    }
+
+    /* Collapsible schema viewer logic */
+    function toggleSchema(schemaId) {
+      const block = document.getElementById(schemaId);
+      block.classList.toggle('expanded');
+      
+      const btn = block.previousElementSibling;
+      if (block.classList.contains('expanded')) {
+        btn.innerHTML = "🔒 Hide Input / Output Schema";
+      } else {
+        btn.innerHTML = "🔏 View Input / Output Schema";
+      }
+    }
+
+    /* Terminal logs helper */
+    function addTerminalLog(tag, text, cssClass = "") {
+      const logsBox = document.getElementById('terminal-logs');
+      const now = new Date();
+      const timeStr = now.toTimeString().split(' ')[0];
+      
+      const line = document.createElement('div');
+      line.className = 'log-line';
+      
+      line.innerHTML = `
+        <span class="log-time">[${timeStr}]</span>
+        <span class="log-tag">[${tag}]</span>
+        <span class="log-text ${cssClass}">${text}</span>
+      `;
+      logsBox.appendChild(line);
+      logsBox.scrollTop = logsBox.scrollHeight;
+    }
+
+    /* =========================================================================
+       SANDBOX SIMULATORS LOGIC
+       ========================================================================= */
+    
+    // E-Value Calculator
+    const evSlider = document.getElementById('ev-hr-slider');
+    const evValSpan = document.getElementById('ev-val');
+    const evResultSpan = document.getElementById('ev-result');
+
+    function calculateEValue(rr) {
+      if (rr < 1) {
+        rr = 1 / rr;
+      }
+      const evalue = rr + Math.sqrt(rr * (rr - 1));
+      return evalue.toFixed(2);
+    }
+
+    evSlider.addEventListener('input', () => {
+      const val = parseFloat(evSlider.value);
+      evValSpan.innerText = val.toFixed(2);
+      const evalue = calculateEValue(val);
+      evResultSpan.innerText = evalue;
+    });
+
+    // G-Index Simulator
+    const ageSlider = document.getElementById('gi-age-slider');
+    const comoSlider = document.getElementById('gi-como-slider');
+    const ageVal = document.getElementById('gi-age-val');
+    const comoVal = document.getElementById('gi-como-val');
+    const giResult = document.getElementById('gi-result');
+
+    function calculateGIndex() {
+      const ageDiff = parseFloat(ageSlider.value) / 100;
+      const comoDiff = parseFloat(comoSlider.value) / 100;
+      
+      // G-Index simple simulation: 1 - 0.5 * (age disparity + comorbidity disparity)
+      const score = 1 - 0.5 * (ageDiff + comoDiff);
+      giResult.innerText = score.toFixed(3);
+    }
+
+    ageSlider.addEventListener('input', () => {
+      ageVal.innerText = ageSlider.value + "%";
+      calculateGIndex();
+    });
+
+    comoSlider.addEventListener('input', () => {
+      comoVal.innerText = comoSlider.value + "%";
+      calculateGIndex();
+    });
+
+    // Laplace Noise Epsilon Visualizer
+    const epsSlider = document.getElementById('noise-eps-slider');
+    const epsVal = document.getElementById('noise-eps-val');
+    const barsContainer = document.getElementById('visualizer-bars');
+
+    function drawLaplaceNoiseBars() {
+      const epsilon = parseFloat(epsSlider.value);
+      barsContainer.innerHTML = '';
+      
+      // Calculate bars mimicking a Laplace distribution: f(x) = (1 / (2*b)) * exp(-|x| / b)
+      // where b = 1 / epsilon. As epsilon decreases, noise dispersion (b) increases, meaning graph gets flatter.
+      const scale = 1 / epsilon; // dispersion parameter
+      const totalBars = 35;
+      const mid = Math.floor(totalBars / 2);
+
+      for (let i = 0; i < totalBars; i++) {
+        const x = i - mid;
+        // Laplace height relative probability
+        const heightFactor = Math.exp(-Math.abs(x) / (scale * 2.5));
+        const heightPct = Math.max(8, heightFactor * 100);
+        
+        const bar = document.createElement('div');
+        bar.className = 'visualizer-bar';
+        bar.style.height = `${heightPct}%`;
+        
+        // Color transition depending on dispersion
+        if (x === 0) {
+          bar.style.background = 'var(--accent-purple)';
+        } else {
+          bar.style.background = `rgba(139, 92, 246, ${0.3 + (heightFactor * 0.7)})`;
+        }
+        
+        barsContainer.appendChild(bar);
+      }
+    }
+
+    epsSlider.addEventListener('input', () => {
+      epsVal.innerText = parseFloat(epsSlider.value).toFixed(2);
+      drawLaplaceNoiseBars();
+    });
+
+    // Run initial visualizer setups
+    drawLaplaceNoiseBars();
+
+    // SHA-256 Ledger locker simulator
+    async function lockProtocol() {
+      const name = document.getElementById('ledger-protocol-name').value.trim();
+      const content = document.getElementById('ledger-data-text').value.trim();
+
+      if (!name || !content) {
+        alert("Please provide both a protocol name and content specs to lock.");
+        return;
+      }
+
+      // Generate actual SHA-256 hash using Web Crypto API
+      const encoder = new TextEncoder();
+      const data = encoder.encode(`${name}-${content}-${Date.now()}`);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+
+      const ledgerList = document.getElementById('ledger-list');
+      
+      // Remove placeholder if present
+      if (ledgerList.innerHTML.includes("No protocols registered yet")) {
+        ledgerList.innerHTML = '';
+      }
+
+      const entry = document.createElement('div');
+      entry.style.background = 'rgba(139, 92, 246, 0.05)';
+      entry.style.border = '1px solid rgba(139, 92, 246, 0.2)';
+      entry.style.borderRadius = '0.375rem';
+      entry.style.padding = '0.4rem';
+      entry.style.marginBottom = '0.4rem';
+      entry.style.fontSize = '0.65rem';
+
+      entry.innerHTML = `
+        <div style="display:flex; justify-content:space-between; color:#fff; font-weight:700; margin-bottom:0.15rem;">
+          <span>📌 Lock: ${escapeHtml(name)}</span>
+          <span style="color:var(--accent-purple);">LOCKED</span>
+        </div>
+        <div style="color:var(--text-muted); word-break:break-all; font-family:var(--font-mono); font-size:0.6rem;">Hash: ${hashHex}</div>
+      `;
+
+      ledgerList.insertBefore(entry, ledgerList.firstChild);
+      addTerminalLog("SYSTEM", `Cryptographically locked protocol ${name}. SHA-256: ${hashHex.substring(0, 12)}...`, "log-success");
+
+      // Reset fields
+      document.getElementById('ledger-protocol-name').value = '';
+      document.getElementById('ledger-data-text').value = '';
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    /* =========================================================================
+       CHATBOT LOGIC
+       ========================================================================= */
+    const chatContainer = document.getElementById('chat-messages-container');
+    const userInput = document.getElementById('chat-user-input');
+    const typingIndicator = document.getElementById('chat-typing-indicator');
+
+    // Robust Knowledge Base mapping questions & terms to response HTML strings
+    const chatKnowledgeBase = [
+      {
+        keywords: ["g-index", "generalizability", "representativeness", "external validity", "phase 2"],
+        response: `<h3>TrialGeneralizabilityAgent (Phase 2)</h3>
+<p>The Generalizability Index (G-Index) quantifies the representative parity between real-world datasets and target RCT populations.</p>
+<pre><code>G = 1 - 0.5 * Σ |p_RWD,i - p_RCT,i|</code></pre>
+<p>Where strata proportions <code>p_i</code> map covariate densities (age groups, comorbidities, sex). A G-Index of <code>1.0</code> implies perfect overlap.</p>
+<p><strong>Geospatial site allocator:</strong> If the G-index is low, Phase 2 queries hospital database capacities to identify recruitment expansion nodes that could balance covariate biases.</p>`
+      },
+      {
+        keywords: ["iptw", "propensity score", "inverse probability", "weighting", "confounder"],
+        response: `<h3>Inverse Probability of Treatment Weighting (IPTW)</h3>
+<p>Used by <code>RWEBiostatisticsAgent</code> to eliminate baseline confounding bias in observational datasets.</p>
+<p><strong>Formula:</strong></p>
+<pre><code>w = Z / e + (1 - Z) / (1 - e)</code></pre>
+<p>Where <code>Z</code> is the binary treatment indicator, and <code>e</code> is the calculated propensity score (the probability of receiving treatment given baseline covariates).</p>
+<p>Weighting creates a pseudo-population where confounders are balanced across cohorts (Standardized Mean Difference or SMD &lt; 0.1).</p>`
+      },
+      {
+        keywords: ["laplacian noise", "laplace", "differential privacy", "epsilon", "k-anonymity", "privacy", "phase 4"],
+        response: `<h3>PrivacyComplianceAgent (Phase 4)</h3>
+<p>Applies mathematical differential privacy to aggregate outputs to protect patient data anonymity.</p>
+<p><strong>Laplacian Noise Injection:</strong> Adds noise sampled from a Laplace distribution calibrated to the global query sensitivity and the privacy budget parameter Epsilon (<code>ε</code>).</p>
+<pre><code>Noise ~ Laplace(0, Sensitivity / ε)</code></pre>
+<p>As Epsilon decreases, security increases but utility decreases (noise variance expands). The agent also monitors <code>k-anonymity</code> (k &gt;= 15) to block re-identification attacks.</p>`
+      },
+      {
+        keywords: ["e-value", "confounding", "sensitivity", "math"],
+        response: `<h3>E-Value Sensitivity Analysis</h3>
+<p>Calculated by <code>RWEBiostatisticsAgent</code> to measure the robustness of causal estimates against unmeasured confounding bias.</p>
+<pre><code>E-Value = RR + √(RR * (RR - 1))</code></pre>
+<p>It represents the minimum hazard/risk ratio (RR) that an unmeasured confounder must have with both treatment selection and outcome to render the observed treatment effect non-significant.</p>
+<p><em>Use the Causal Math slider on the left panel to simulate E-Values in real-time!</em></p>`
+      },
+      {
+        keywords: ["sha-256", "ledger", "locking", "tamper", "compile", "phase 5", "protocol"],
+        response: `<h3>ClinicalSynthesisAgent (Phase 5)</h3>
+<p>Protects study integrity by preventing selective reporting (p-hacking). Before execution, the study design and statistical protocol parameters are frozen and hashed.</p>
+<p><strong>Locking Protocol:</strong> Generates a SHA-256 fingerprint of the protocol metadata:</p>
+<pre><code>Hash = SHA256(Title + StatsSpecs + Timestamp)</code></pre>
+<p>This fingerprint is submitted to a tamper-proof cryptographic ledger. Any post-hoc changes to study metrics will mismatch the ledger hash, invalidating the FDA executive submission package.</p>`
+      },
+      {
+        keywords: ["doubleml", "double machine learning", "ml", "causal inference"],
+        response: `<h3>Double Machine Learning (DoubleML)</h3>
+<p>A state-of-the-art causal machine learning technique implemented by the <code>RWEBiostatisticsAgent</code>.</p>
+<p>It uses high-dimensional ML algorithms (like Random Forests or Gradient Boosting) to estimate:
+1. The conditional expectation of the outcome given confounders.
+2. The propensity score of treatment assignment given confounders.</p>
+<p>By orthogonalizing/residualizing both outcome and treatment, DoubleML handles high-dimensional confounders and maintains correct confidence intervals (avoiding regular bias overfitting).</p>`
+      },
+      {
+        keywords: ["cohortdefinitionagent", "washout", "concept mapping", "snomed", "omop", "phase 1"],
+        response: `<h3>CohortDefinitionAgent (Phase 1)</h3>
+<p>Responsible for semantic resolution and data extraction.</p>
+<ul>
+  <li><strong>Concept Mapping:</strong> Maps natural language trial criteria to standardized SNOMED-CT, RxNorm, and ICD-10 medical terminology.</li>
+  <li><strong>Washout Period:</strong> Enforces clinical wash intervals (e.g. 365 days prior observation) via SQL window constraints to identify incident patients instead of prevalent cases.</li>
+  <li><strong>OHDSI DQD:</strong> Evaluates dataset integrity, database structures, and semantic health completeness before releasing cohorts.</li>
+</ul>`
+      },
+      {
+        keywords: ["fda", "briefing", "ich-e3", "dossier", "synthesis"],
+        response: `<h3>ICH-E3 Regulatory Compliant Compilation</h3>
+<p>Phase 5 compiles all results into an **FDA-compliant dossier** following the ICH-E3 clinical study report template.</p>
+<p>It packages:
+- The cohort construction parameters (Phase 1 SQL mapping)
+- External generalizability stats (Phase 2 G-Index analysis)
+- Causal models and sensitivity metrics (Phase 3 IPTW & E-Value logs)
+- Safety and privacy audit records (Phase 4 GDPR/HIPAA signature)</p>
+<p>This document is sealed with the cryptographic hash from the tamper-proof ledger, certifying a complete and unedited research audit trail.</p>`
+      }
+    ];
+
+    function appendMessage(sender, htmlContent) {
+      const bubble = document.createElement('div');
+      bubble.className = `message-bubble ${sender === 'user' ? 'msg-user' : 'msg-bot'}`;
+      
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      
+      bubble.innerHTML = `
+        <div class="chat-markdown">${htmlContent}</div>
+        <span class="msg-time">${timeStr}</span>
+      `;
+      
+      chatContainer.appendChild(bubble);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function sendSuggestion(queryText) {
+      userInput.value = queryText;
+      sendMessage();
+    }
+
+    function showTyping(show) {
+      typingIndicator.style.display = show ? 'flex' : 'none';
+      if (show) {
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+      }
+    }
+
+    function getBotResponse(userQuery) {
+      const query = userQuery.toLowerCase().trim();
+      
+      // Look for keyword matching
+      for (const entry of chatKnowledgeBase) {
+        for (const keyword of entry.keywords) {
+          if (query.includes(keyword)) {
+            return entry.response;
+          }
+        }
+      }
+      
+      // Fallback response with helpful guide links
+      return `<h3>RWI Playbook Query</h3>
+<p>I couldn't locate an exact match for your query. Here is a high-level overview of available modules:</p>
+<ul>
+  <li><strong>Phase 1: CohortDefinitionAgent</strong> - SNOMED mappings and wash filters.</li>
+  <li><strong>Phase 2: TrialGeneralizabilityAgent</strong> - G-Index audits and site allocation.</li>
+  <li><strong>Phase 3: RWEBiostatisticsAgent</strong> - IPTW, DoubleML, and E-Value calculators.</li>
+  <li><strong>Phase 4: PrivacyComplianceAgent</strong> - Laplacian noise and HIPAA controls.</li>
+  <li><strong>Phase 5: ClinicalSynthesisAgent</strong> - SHA-256 hashes and ICH-E3 FDA submissions.</li>
+</ul>
+<p><em>Try clicking one of the suggestion chips below or entering queries like "G-Index" or "E-Value" to learn more!</em></p>`;
+    }
+
+    function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      // Add user message
+      appendMessage('user', escapeHtml(text));
+      userInput.value = '';
+
+      // Trigger terminal logging
+      addTerminalLog("SYSTEM", `Chat input query received: "${text.substring(0, 30)}..."`, "log-info");
+
+      // Show typing indicator
+      showTyping(true);
+
+      // Simulate bot delay
+      setTimeout(() => {
+        showTyping(false);
+        const botHtml = getBotResponse(text);
+        appendMessage('bot', botHtml);
+      }, 500);
+    }
+  </script>
+</body>
+</html>

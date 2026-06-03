@@ -1,0 +1,6 @@
+pandas>=2.2.0
+numpy>=1.26.0
+statsmodels>=0.14.0
+lifelines>=0.28.0
+pydantic>=2.6.0
+google-cloud-aiplatform[adk,agent_engines]
