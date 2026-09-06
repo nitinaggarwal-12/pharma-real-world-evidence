@@ -97,7 +97,7 @@ def test_compliance_agent():
     # Test PHI Leakage audit
     mock_draft_briefing = """
     STUDY COHORT BRIEFING
-    Lead Researcher: Dr. Robert Smith (r.smith@merck.com, IP: 192.168.1.44).
+    Lead Researcher: Dr. Robert Smith (r.smith@biopharma.com, IP: 192.168.1.44).
     Patient ID: 1290-A was born on 12/04/1956 and resides in Boston (ZIP: 02115).
     Patient SSN: 998-01-2234. Phone: 617-555-0192.
     Cohort size is 482.

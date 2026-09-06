@@ -168,7 +168,7 @@ export default function Home() {
 
   // GUIDED DECISION-TREE STATE MACHINE
   const [currentStep, setCurrentStep] = useState<'INTRO' | 'COHORT_BUILT' | 'G_AUDITED' | 'SURVIVAL_RUN' | 'SUMMARY_LOCKED'>('INTRO');
-  const [stepGuidance, setStepGuidance] = useState<string | null>("Welcome to Merck RWI Hub! Let's begin your study by clicking 'RUN STUDY' to build your clinical cohort from the EHR database.");
+  const [stepGuidance, setStepGuidance] = useState<string | null>("Welcome to BioPharma RWI Hub! Let's begin your study by clicking 'RUN STUDY' to build your clinical cohort from the EHR database.");
 
   // HEOR OUTCOMES-BASED CONTRACTING CALCULATOR STATES
   const [premiumPopulation, setPremiumPopulation] = useState<number>(5000000); // 5M lives
@@ -187,7 +187,7 @@ export default function Home() {
   }>>([
     {
       sender: 'pharma_rwe',
-      text: "Hello! I am `pharma_rwe`, your clinical RWE and trial representativeness assistant. You can ask me to define patient cohorts, compute RCT generalizability G-index scores, run causally matched survival analyses, or draft FDA summaries. How can I help your Merck study today?",
+      text: "Hello! I am `pharma_rwe`, your clinical RWE and trial representativeness assistant. You can ask me to define patient cohorts, compute RCT generalizability G-index scores, run causally matched survival analyses, or draft FDA summaries. How can I help your BioPharma study today?",
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -662,16 +662,16 @@ export default function Home() {
     const totalEventsAvoided = Math.round(arr * (premiumPopulation / 100000) * 110);
     const netSavings = totalEventsAvoided * 38500; // average cost of MACE avoided
     
-    // Merck Outcomes Rebate Risk Pool = (MACE Events occurred * monthlyDrugCost * 12 * rebatePct)
+    // BioPharma Outcomes Rebate Risk Pool = (MACE Events occurred * monthlyDrugCost * 12 * rebatePct)
     const eventsTreatedOccurred = Math.round(baselineControlRisk * hr * (premiumPopulation / 250));
-    const merckLiability = eventsTreatedOccurred * monthlyDrugCost * 24 * (rebateGuaranteePct / 100);
+    const biopharmaLiability = eventsTreatedOccurred * monthlyDrugCost * 24 * (rebateGuaranteePct / 100);
 
     return {
       arrPct: round(arr * 100, 2),
       nnt: nnt,
       totalEventsAvoided: totalEventsAvoided,
       netSavings: round(netSavings / 1000000, 2), // in Millions
-      merckLiability: round(merckLiability / 1000, 1) // in Thousands
+      biopharmaLiability: round(biopharmaLiability / 1000, 1) // in Thousands
     };
   };
 
@@ -712,7 +712,7 @@ export default function Home() {
           </div>
           <div>
             <h1 className="text-xl font-extrabold tracking-tight text-white leading-none">
-              MERCK REAL-WORLD INSIGHTS (RWI) HUB
+              BIOPHARMA REAL-WORLD INSIGHTS (RWI) HUB
             </h1>
             <p className="text-xs text-slate-400 font-mono mt-0.5">Enterprise Multi-Agent Emulation Sandbox v2.0</p>
           </div>
@@ -1313,7 +1313,7 @@ export default function Home() {
 
               {/* 5. Regulatory Dossier Card */}
               <section 
-                onClick={() => handleSelectStep('SUMMARY_LOCKED', "FDA Study Complete! Cryptographic protocol locked. Click 'Export Doc' on Panel 4 or open Playbook to distribute the RWE dossier across Merck stakeholders.")}
+                onClick={() => handleSelectStep('SUMMARY_LOCKED', "FDA Study Complete! Cryptographic protocol locked. Click 'Export Doc' on Panel 4 or open Playbook to distribute the RWE dossier across BioPharma stakeholders.")}
                 className={`bg-slate-900/40 border backdrop-blur-md rounded-xl p-3.5 shadow-md flex flex-col min-h-[380px] cursor-pointer transition-all duration-300 ${currentStep === 'SUMMARY_LOCKED' ? 'border-teal-500/80 ring-2 ring-teal-500/15 scale-[1.01]' : 'border-slate-800/80'}`}
               >
                 <div className="flex items-center justify-between border-b border-slate-800/60 pb-2.5 mb-2.5 shrink-0">
@@ -1672,7 +1672,7 @@ ${cohortCriteria.t1dm || cohortCriteria.esrd || cohortCriteria.thyroid || cohort
                 {/* Slider 3: Outcomes-based Rebate percentage */}
                 <div className="space-y-1.5 bg-slate-50 border border-slate-150 p-2.5 rounded-xl shadow-sm">
                   <div className="flex justify-between items-center font-mono">
-                    <span className="font-extrabold text-slate-500 uppercase text-[9px]">Merck Rebate Guarantee</span>
+                    <span className="font-extrabold text-slate-500 uppercase text-[9px]">BioPharma Rebate Guarantee</span>
                     <span className="text-rose-700 font-extrabold text-xs">{rebateGuaranteePct}% rebate</span>
                   </div>
                   <input 
@@ -1720,9 +1720,9 @@ ${cohortCriteria.t1dm || cohortCriteria.esrd || cohortCriteria.thyroid || cohort
                   </div>
                   <div className="bg-rose-50 border border-rose-100 p-3 rounded-xl relative overflow-hidden shadow-sm">
                     <div className="absolute top-0 left-0 h-1 w-full bg-rose-500"></div>
-                    <span className="text-rose-800 block text-[8.5px] font-extrabold uppercase">MERCK REBATE LIABILITY</span>
-                    <span className="font-extrabold text-2xl text-rose-700 my-0.5 block">${heor.merckLiability}K</span>
-                    <span className="text-[8px] text-rose-500 block leading-normal">Merck rebate liability if clinical MACE remains high.</span>
+                    <span className="text-rose-800 block text-[8.5px] font-extrabold uppercase">BIOPHARMA REBATE LIABILITY</span>
+                    <span className="font-extrabold text-2xl text-rose-700 my-0.5 block">${heor.biopharmaLiability}K</span>
+                    <span className="text-[8px] text-rose-500 block leading-normal">BioPharma rebate liability if clinical MACE remains high.</span>
                   </div>
                 </div>
               </div>
@@ -1937,7 +1937,7 @@ ${cohortCriteria.t1dm || cohortCriteria.esrd || cohortCriteria.thyroid || cohort
                     const url = URL.createObjectURL(blob);
                     const link = document.createElement('a');
                     link.href = url;
-                    link.download = 'Merck_RWE_Submission_Package.json';
+                    link.download = 'BioPharma_RWE_Submission_Package.json';
                     link.click();
                   }}
                   className="w-full bg-slate-900 hover:bg-slate-950 border border-slate-800 text-white hover:text-teal-300 p-2.5 rounded-xl font-bold transition-all text-xs flex items-center justify-between shadow-sm cursor-pointer"
@@ -1972,7 +1972,7 @@ ${cohortCriteria.t1dm || cohortCriteria.esrd || cohortCriteria.thyroid || cohort
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Node Registry:</span>
-                  <span className="text-slate-900 font-bold font-mono">Merck Private Node 4</span>
+                  <span className="text-slate-900 font-bold font-mono">BioPharma Private Node 4</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Gas Cost (Sim):</span>

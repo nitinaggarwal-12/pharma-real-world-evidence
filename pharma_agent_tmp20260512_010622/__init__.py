@@ -1,1 +1,1 @@
-# Merck RWI Hub: Multi-Agent Clinical Intelligence Suite
+# BioPharma RWI Hub: Multi-Agent Clinical Intelligence Suite

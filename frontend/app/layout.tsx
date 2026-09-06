@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Merck Real-World Insights (RWI) Hub",
+  title: "BioPharma Real-World Insights (RWI) Hub",
   description: "Enterprise Multi-Agent Emulation Sandbox for clinical trial generalizability and RWE analytics.",
 };
 

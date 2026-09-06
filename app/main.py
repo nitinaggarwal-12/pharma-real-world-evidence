@@ -44,11 +44,25 @@ def parse_query_entities(query_text: str):
         
     return nct_id, drug_name, display_drug_name, trial_name
 
-app = FastAPI(title="Merck Real-World Insights (RWI) Hub Backend", version="2.0")
+app = FastAPI(title="BioPharma Real-World Insights (RWI) Hub Backend", version="2.0")
 
 # Mount the clinical brain folder containing playbook artifacts as static files
 # Exposes http://127.0.0.1:8002/docs/... to the browser (solving local resource blocks)
 app.mount("/docs", StaticFiles(directory="app/docs"), name="docs")
+
+from fastapi.responses import RedirectResponse
+
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+def root_redirect():
+    return RedirectResponse(url="/docs/playbook.html")
+
+@app.api_route("/favicon.ico", methods=["GET", "HEAD"], include_in_schema=False)
+def favicon_redirect():
+    return RedirectResponse(url="/docs/playbook.html")
+
+@app.api_route("/.well-known/appspecific/com.chrome.devtools.json", methods=["GET", "HEAD"], include_in_schema=False)
+def devtools_stub():
+    return {}
 
 # Configure CORS for Next.js frontend access (Port 3000)
 app.add_middleware(

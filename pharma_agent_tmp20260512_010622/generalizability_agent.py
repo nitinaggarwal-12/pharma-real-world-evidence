@@ -23,7 +23,7 @@ class TrialGeneralizabilityAgent:
         
         # Pre-seeded investigator clinical sites matching patient distributions
         self.investigator_sites = [
-            {"site_id": 101, "site_name": "Merck HCLS Clinical Research Center (South San Francisco)", "patient_count": 240, "region": "CA"},
+            {"site_id": 101, "site_name": "BioPharma HCLS Clinical Research Center (South San Francisco)", "patient_count": 240, "region": "CA"},
             {"site_id": 102, "site_name": "Boston Nephrology Research Institute", "patient_count": 180, "region": "MA"},
             {"site_id": 103, "site_name": "Texas Diabetic Care & Kidney Hospital (Houston)", "patient_count": 150, "region": "TX"},
             {"site_id": 104, "site_name": "Chicago Endocrinology Partners", "patient_count": 90, "region": "IL"}
@@ -96,7 +96,7 @@ class TrialGeneralizabilityAgent:
         Calculates the feasibility recruitment gain curves when eligibility criteria
         are adjusted, and suggests high-performing investigator sites.
         """
-        # Simulated patient pools (Merck global registry statistics)
+        # Simulated patient pools (BioPharma global registry statistics)
         baseline_pool = 14502
         
         # Calculate exponential gain as eligibility boundaries loosen

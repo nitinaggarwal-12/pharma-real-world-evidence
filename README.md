@@ -1,4 +1,4 @@
-# ❖ Merck RWI Hub Playbook Center
+# ❖ BioPharma RWI Hub Playbook Center
 
 [![Version](https://img.shields.io/badge/Engine-v2.5--Live-0d9488?style=for-the-badge&logo=cpu-core)](https://github.com/nitinaggarwal-12/pharma-real-world-evidence)
 [![Platform](https://img.shields.io/badge/OS-macOS-8b5cf6?style=for-the-badge&logo=apple)](https://github.com/nitinaggarwal-12/pharma-real-world-evidence)
@@ -132,4 +132,4 @@ Access the static live dashboard center directly via your browser:
 
 ---
 
-*Manufactured by Advanced Agentic Coding for Merck RWI.*
+*Manufactured by Advanced Agentic Coding for BioPharma RWI.*

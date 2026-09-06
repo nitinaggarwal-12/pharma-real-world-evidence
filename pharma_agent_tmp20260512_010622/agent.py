@@ -6,8 +6,8 @@ from vertexai.agent_engines import AdkApp
 orchestrator = LlmAgent(
     name="PharmaRWEOrchestrator",
     model="gemini-2.5-flash", # Pinned stable default model
-    description="Central master orchestrator for Merck Real-World Insights (RWI) Hub.",
-    instruction="""You are the PharmaRWEOrchestrator, the central scientific master coordinator for Merck's RWI Hub.
+    description="Central master orchestrator for BioPharma Real-World Insights (RWI) Hub.",
+    instruction="""You are the PharmaRWEOrchestrator, the central scientific master coordinator for BioPharma's RWI Hub.
     Your job is to help clinical researchers, biostatisticians, and brand managers query medical databases, evaluate trial generalizability, and run causal survival analyses.
     
     When a user asks a research question, delegate to the appropriate specialized sub-agent using your tools:

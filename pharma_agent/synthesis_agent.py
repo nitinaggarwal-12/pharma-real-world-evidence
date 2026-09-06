@@ -123,8 +123,8 @@ Outcomes were evaluated orthogonally using standard propensity weighting and nex
             "protocol_hash": protocol["hash"],
             "fda_briefing_markdown": briefing.strip(),
             "google_workspace_meta": {
-                "google_doc_template": "merck_fda_briefing_v2",
-                "google_slides_field_deck": "merck_msl_presentation_template",
+                "google_doc_template": "biopharma_fda_briefing_v2",
+                "google_slides_field_deck": "biopharma_msl_presentation_template",
                 "ready_for_export": True
             }
         }
