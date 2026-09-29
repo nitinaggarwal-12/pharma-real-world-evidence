@@ -213,9 +213,20 @@ export default function Home() {
     return '';
   };
 
+  const API_BASE =
+    typeof window !== 'undefined' && (window.location.port === '3000' || window.location.port === '3082')
+      ? 'http://127.0.0.1:8082'
+      : '';
+  const WS_BASE =
+    typeof window !== 'undefined' && (window.location.port === '3000' || window.location.port === '3082')
+      ? 'ws://127.0.0.1:8082'
+      : typeof window !== 'undefined'
+        ? `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}`
+        : 'ws://127.0.0.1:8082';
+
   // 1. Establish WebSocket real-time log queue listener and link to chatbot feed
   useEffect(() => {
-    const ws = new WebSocket('ws://127.0.0.1:8082/ws/agent/console');
+    const ws = new WebSocket(`${WS_BASE}/ws/agent/console`);
     ws.onmessage = (event) => {
       const data = JSON.parse(event.data);
       
@@ -284,7 +295,7 @@ export default function Home() {
         endpoints: [3022891]
       };
       
-      const regRes = await fetch('http://127.0.0.1:8082/api/study/register', {
+      const regRes = await fetch(`${API_BASE}/api/study/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(regPayload)
@@ -305,7 +316,7 @@ export default function Home() {
         trial_name: trial
       };
       
-      const runRes = await fetch('http://127.0.0.1:8082/api/study/run', {
+      const runRes = await fetch(`${API_BASE}/api/study/run`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(runPayload)
@@ -328,7 +339,7 @@ export default function Home() {
       }]);
 
       // Query the live Gemini Agent
-      fetch('http://127.0.0.1:8082/api/chat', {
+      fetch(`${API_BASE}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: queryToUse })
@@ -425,7 +436,7 @@ export default function Home() {
       
       // Step C: Poll simulated Firestore state ledger for status
       const pollInterval = setInterval(async () => {
-        const statusRes = await fetch(`http://127.0.0.1:8082/api/study/status/${jobId}`);
+        const statusRes = await fetch(`${API_BASE}/api/study/status/${jobId}`);
         const statusData = await statusRes.json();
         
         setCurrentProgress(statusData.progress);
@@ -765,7 +776,7 @@ export default function Home() {
         </div>
         <div className="flex items-center gap-2.5 pr-1">
           <a 
-            href="http://127.0.0.1:8082/docs/playbook.html" 
+            href={`${API_BASE}/docs/playbook.html`} 
             target="_blank"
             rel="noreferrer"
             className="bg-slate-850 hover:bg-slate-800 border border-slate-700/60 text-slate-300 px-4 py-1.5 rounded-lg shadow-sm transition-all flex items-center gap-1.5 font-bold text-[10px] uppercase tracking-wider"

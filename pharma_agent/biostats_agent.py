@@ -1,3 +1,4 @@
+import os
 import sqlite3
 import json
 import numpy as np
@@ -5,7 +6,7 @@ import pandas as pd
 import statsmodels.api as sm
 from lifelines import KaplanMeierFitter, CoxPHFitter
 
-DB_PATH = '/Users/nitinagga/Documents/pharma-rwe-ge/app/rwe_sandbox.db'
+DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'app', 'rwe_sandbox.db')
 
 class RWEBiostatisticsAgent:
     def __init__(self, db_path=DB_PATH):

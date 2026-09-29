@@ -5,8 +5,9 @@ import numpy as np
 from datetime import datetime, timedelta
 
 # Ensure output directories exist
-os.makedirs('/Users/nitinagga/Documents/pharma-rwe-ge/app', exist_ok=True)
-DB_PATH = '/Users/nitinagga/Documents/pharma-rwe-ge/app/rwe_sandbox.db'
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(APP_DIR, exist_ok=True)
+DB_PATH = os.path.join(APP_DIR, 'rwe_sandbox.db')
 
 # Set seed for reproducibility
 random.seed(42)

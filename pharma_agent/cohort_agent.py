@@ -1,9 +1,10 @@
+import os
 import sqlite3
 import json
 import re
 from datetime import datetime
 
-DB_PATH = '/Users/nitinagga/Documents/pharma-rwe-ge/app/rwe_sandbox.db'
+DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'app', 'rwe_sandbox.db')
 
 class CohortDefinitionAgent:
     def __init__(self, db_path=DB_PATH):

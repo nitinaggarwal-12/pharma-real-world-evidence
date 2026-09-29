@@ -50,14 +50,25 @@ app = FastAPI(title="BioPharma Real-World Insights (RWI) Hub Backend", version="
 # Exposes http://127.0.0.1:8002/docs/... to the browser (solving local resource blocks)
 app.mount("/docs", StaticFiles(directory="app/docs"), name="docs")
 
-from fastapi.responses import RedirectResponse
+import os
+from fastapi.responses import RedirectResponse, FileResponse
+
+FRONTEND_OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "frontend", "out")
+if os.path.exists(os.path.join(FRONTEND_OUT_DIR, "_next")):
+    app.mount("/_next", StaticFiles(directory=os.path.join(FRONTEND_OUT_DIR, "_next")), name="next_static")
 
 @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
 def root_redirect():
+    index_html = os.path.join(FRONTEND_OUT_DIR, "index.html")
+    if os.path.exists(index_html):
+        return FileResponse(index_html)
     return RedirectResponse(url="/docs/playbook.html")
 
 @app.api_route("/favicon.ico", methods=["GET", "HEAD"], include_in_schema=False)
 def favicon_redirect():
+    fav_path = os.path.join(FRONTEND_OUT_DIR, "favicon.ico")
+    if os.path.exists(fav_path):
+        return FileResponse(fav_path)
     return RedirectResponse(url="/docs/playbook.html")
 
 @app.api_route("/.well-known/appspecific/com.chrome.devtools.json", methods=["GET", "HEAD"], include_in_schema=False)
